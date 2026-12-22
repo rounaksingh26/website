@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashish Rent A Car – Chauffeur-driven luxury cars, Dadar Mumbai</title>
+<meta name="description" content="Mercedes, BMW, Audi, Fortuner, Innova and more with chauffeur. Airport transfers, outstation and hourly rentals in Mumbai. Open 24x7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0f13;--ink2:#1b1d24;--y:#ffc20e;--y2:#ffd95a;--chalk:#f3f2ee;--mute:#6b6f7a;--line:#d9d8d2;--red:#e4412b;--d:'Bricolage Grotesque',Impact,sans-serif;--s:'DM Sans',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--chalk);color:var(--ink);font:400 16px/1.6 var(--s);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+/* buttons: chunky, press-down */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:2px solid var(--ink);border-radius:999px;background:var(--y);color:var(--ink);font:700 15px var(--s);cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--y)}
+.btn.dark:hover{box-shadow:6px 6px 0 var(--y)}
+.btn.out{background:transparent;color:#fff;border-color:#fff;box-shadow:4px 4px 0 var(--y)}
+.btn.wa{background:#25d366}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding-top:env(safe-area-inset-top,0px);border-bottom:3px solid var(--y)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.15rem var(--d);color:#fff}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--y);color:var(--ink);display:grid;place-items:center;font:800 18px var(--d)}
+nav{display:none;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:#cfd2da}nav a:hover{color:var(--y)}
+.burger{background:none;border:2px solid #fff;color:#fff;border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.menu{display:none;padding:6px 20px 20px;background:var(--ink2)}
+.menu.open{display:grid}
+.menu a{padding:14px 0;text-decoration:none;border-bottom:1px solid #2c2f38;font-weight:500}
+.menu .btn{margin-top:14px}
+@media(min-width:900px){nav{display:flex}.burger,.menu{display:none!important}}
+/* hero */
+.hero{position:relative;background:radial-gradient(900px 420px at 80% 0,#2a2410 0,transparent 60%),var(--ink);color:#fff;padding:48px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(2.7rem,9vw,5.6rem);font-weight:800;letter-spacing:-.03em;max-width:11ch}
+.hero h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:0 .12em;border-radius:.12em;display:inline-block;transform:rotate(-2deg)}
+.lead{color:#c3c6cf;max-width:44ch;margin:20px 0 26px;font-size:1.05rem}
+.hero-grid{display:grid;gap:34px}
+@media(min-width:980px){.hero-grid{grid-template-columns:1fr 440px;align-items:start}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.badges span{border:1.5px solid #3a3d48;border-radius:999px;padding:5px 14px;font-size:13.5px;color:#e6e7ec}
+.badges b{color:var(--y)}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+/* search card */
+.card{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:20px}
+.search{padding:22px;box-shadow:8px 8px 0 var(--y)}
+.search h2{font-size:1.5rem;margin-bottom:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:8px 13px;font-size:13.5px;font-weight:500;border:2px solid var(--line);border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg input:checked+span{background:var(--ink);color:var(--y);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+.fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.f{display:flex;flex-direction:column;gap:4px;grid-column:1/-1}.f.half{grid-column:span 1}
+.f label{font-size:13px;font-weight:700}
+.f input{min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:12px;font:16px var(--s);background:#fff;color:var(--ink);width:100%}
+.f input:focus{border-color:var(--ink);outline:0;box-shadow:0 0 0 3px var(--y)}
+.f input[aria-invalid="true"]{border-color:var(--red)}
+.err{color:var(--red);font-size:13px}
+.pax{display:flex;gap:8px}.pax .btn{width:48px;min-height:48px;padding:0;flex:none;box-shadow:none;background:var(--chalk)}.pax input{text-align:center;font-weight:700}
+.search>.btn{width:100%;margin-top:18px;min-height:54px;font-size:16px}
+/* road + hero car */
+.road{position:relative;margin-top:30px;height:150px}
+.beam{position:absolute;right:6%;bottom:42px;width:46%;height:60px;background:linear-gradient(90deg,rgba(255,194,14,.0),rgba(255,194,14,.28));clip-path:polygon(100% 50%,0 0,0 100%);opacity:0;animation:beam 1s 1.6s forwards}
+.herocar{position:absolute;left:50%;bottom:34px;width:min(560px,92vw);color:var(--y);margin-left:calc(min(560px,92vw)/-2);animation:drive 1.8s cubic-bezier(.2,.8,.2,1) both}
+.herocar svg{width:100%;display:block}
+@keyframes drive{from{transform:translateX(-120vw)}to{transform:none}}
+@keyframes beam{to{opacity:1}}
+.dash{position:absolute;left:0;right:0;bottom:22px;height:4px;background:repeating-linear-gradient(90deg,#4a4d58 0 40px,transparent 40px 80px)}
+.checker{height:18px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--y) 0 50%) 0 0/18px 18px}
+/* sections */
+section{padding:68px 0}
+.head{margin-bottom:30px}
+.head h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.025em}
+.head p{color:var(--mute);margin-top:10px;max-width:52ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px 14px}
+.chip{flex:none;min-height:42px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:700 14px var(--s);cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--y)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.veh{display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.veh:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--y)}
+.pic{position:relative;background:var(--ink);color:var(--y);aspect-ratio:16/10;overflow:hidden;display:flex;align-items:flex-end;padding:0 18px 14px}
+.pic svg{width:100%;display:block}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.veh:hover .pic img{transform:scale(1.07)}
+.pic::after{content:'';position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(14,15,19,.75));pointer-events:none}
+.pic b{position:absolute;z-index:2;top:12px;left:12px;background:var(--y);color:var(--ink);font:700 12px var(--s);padding:3px 10px;border-radius:999px}
+.pic .checker{position:absolute;z-index:2;left:0;right:0;bottom:0;height:10px;background-size:10px 10px}
+.vb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.vb h3{font-size:1.3rem;font-weight:800}
+.specs{display:flex;gap:16px;color:var(--mute);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font-size:12.5px;background:var(--chalk);border-radius:6px;padding:2px 9px}
+.vb .btn{margin-top:auto;width:100%}
+.price{font-size:14px;color:var(--mute)}
+.sk{height:320px;border-radius:20px;background:linear-gradient(90deg,#e7e6e1,#f6f5f1,#e7e6e1);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{text-align:center;padding:44px 20px;border:2px dashed var(--ink);border-radius:20px;grid-column:1/-1}
+.empty p{color:var(--mute);margin:8px auto 18px;max-width:42ch}
+.summary{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 18px;margin-bottom:20px;background:var(--y);box-shadow:5px 5px 0 var(--ink)}
+.summary .price{color:var(--ink)}
+.summary .acts{gap:8px}
+/* services */
+.dark-s{background:var(--ink);color:#fff}
+.dark-s .head p{color:#b4b7c1}
+.svc{display:grid;gap:0;border-top:2px solid #2c2f38}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;padding:22px 0;border-bottom:2px solid #2c2f38}
+.row h3{font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:800}
+.row p{color:#a9acb7;grid-column:1;font-size:15px}
+.row .btn{grid-row:1/3;grid-column:2}
+@media(min-width:760px){.row{grid-template-columns:260px 1fr auto}.row p{grid-column:2}.row .btn{grid-row:auto;grid-column:3}}
+/* destinations */
+.dests{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.dest{padding:20px;display:flex;flex-direction:column;gap:6px;min-height:170px}
+.dest:nth-child(3n+1){background:var(--y)}
+.dest h3{font-size:1.7rem;font-weight:800}
+.dest p{font-size:14px;color:#3b3d46}
+.dest .btn{margin-top:auto;align-self:start}
+/* contact */
+.contact{background:var(--y)}
+.contact h2{font-size:clamp(2.2rem,6.5vw,4.4rem);font-weight:800;letter-spacing:-.03em;max-width:14ch}
+.contact .lead{color:var(--ink)}
+.nums{display:grid;gap:12px;margin:26px 0;max-width:460px}
+.nums a{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;text-decoration:none;border-radius:16px;padding:14px 20px;font:800 1.4rem var(--d);box-shadow:5px 5px 0 #fff}
+.nums a small{font:500 13px var(--s);color:var(--y)}
+footer{background:var(--ink);color:#b4b7c1;padding:40px 0 calc(90px + env(safe-area-inset-bottom,0px));font-size:14.5px}
+.fg{display:grid;gap:26px}@media(min-width:760px){.fg{grid-template-columns:2fr 1fr 1fr}}
+footer h3{color:#fff;font-size:1.1rem;margin-bottom:10px}
+footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:var(--y)}
+.legal{border-top:1px solid #2c2f38;margin-top:26px;padding-top:16px;font-size:13px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:10px}
+.fab .btn{min-height:54px}
+@media(min-width:900px){.fab .call{display:none}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid var(--y);padding:12px 18px;border-radius:12px;z-index:50;max-width:92vw;font-size:14px}
+/* scroll transitions */
+.progress{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--y);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.divider{height:18px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--y) 0 50%) 0 0/18px 18px;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.divider.in{clip-path:inset(0 0 0 0)}
+.js .rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .head.rv{transform:translateX(-40px)}
+.js .head.rv.in{transform:none}
+.js .row.rv{transform:translateX(60px)}
+.js .row.rv.in{transform:none}
+.js .contact h2.rv{transform:scale(.9);transform-origin:0 50%}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.divider{clip-path:none;transition:none}.progress{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.beam{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sedan" viewBox="0 0 240 76"><path fill="currentColor" d="M6 56q0-12 20-15l36-5q22-22 52-22h34q26 3 44 24l30 6q12 4 12 14v8H6z"/><path fill="#0e0f13" d="M72 36q18-16 42-16h22l6 16zM148 20q16 2 30 16h-30z"/><circle cx="58" cy="62" r="14" fill="#0e0f13" stroke="currentColor" stroke-width="4"/><circle cx="188" cy="62" r="14" fill="#0e0f13" stroke="currentColor" stroke-width="4"/></symbol>
+ <symbol id="suv" viewBox="0 0 240 76"><path fill="currentColor" d="M6 58q0-14 18-16l16-14q6-12 22-12h106q14 0 22 14l12 12q18 2 18 16v10H6z"/><path fill="#0e0f13" d="M52 38l10-12h46v12zM116 26h44l12 12h-56z"/><circle cx="58" cy="62" r="15" fill="#0e0f13" stroke="currentColor" stroke-width="4"/><circle cx="188" cy="62" r="15" fill="#0e0f13" stroke="currentColor" stroke-width="4"/></symbol>
+ <symbol id="van" viewBox="0 0 240 76"><path fill="currentColor" d="M6 60V28q0-14 16-14h150q16 0 24 14l16 18q18 4 18 16v8H6z"/><path fill="#0e0f13" d="M20 36V26h50v10zM78 36V26h52v10zM138 36V26h30l12 10z"/><circle cx="58" cy="62" r="14" fill="#0e0f13" stroke="currentColor" stroke-width="4"/><circle cx="188" cy="62" r="14" fill="#0e0f13" stroke="currentColor" stroke-width="4"/></symbol>
+ <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.300 0 .5l-.4.600c-.1.200-.3.300-.1.600.7 1.100 1.500 1.900 2.700 2.500.3.100.5.100.600-.1l.9-1c.2-.2.400-.2.600-.1l1.900.9c.2.100.4.200.4.300.1.200.1.800-.1 1.400z"/></symbol>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="logo">A</span><span data-brand></span></a>
+    <nav aria-label="Main"><a href="#book">Book</a><a href="#vehicles">Fleet</a><a href="#services">Services</a><a href="#destinations">Routes</a><a href="#contact">Contact</a>
+      <button class="btn wa sm" data-act="whatsapp"><svg><use href="#wa"/></svg>WhatsApp</button></nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+  </div>
+  <div class="menu" id="menu"><a href="#book">Book</a><a href="#vehicles">Fleet</a><a href="#services">Services</a><a href="#destinations">Routes</a><a href="#contact">Contact</a>
+    <button class="btn wa" data-act="whatsapp"><svg><use href="#wa"/></svg>WhatsApp us</button></div>
+</header>
+
+<main id="top">
+<div class="hero" id="book">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Arrive like it was <em>planned.</em></h1>
+      <p class="lead">Chauffeur-driven Mercedes, BMW, Audi and more from Dadar, Mumbai. Airport pickups, weddings, outstation trips. Tell us the route and we confirm the price directly.</p>
+      <div class="acts"><a class="btn" href="#vehicles">See the fleet</a><button class="btn out" data-act="call">Call now</button></div>
+      <div class="badges"><span><b>24x7</b> reservations</span><span><b>11</b> cars in the fleet</span><span><b>Dadar</b>, Mumbai</span></div>
+    </div>
+    <form class="card search" id="form" novalidate aria-label="Trip search">
+      <h2>Plan your ride</h2>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="position:absolute;left:-9999px">Trip type</legend><div class="seg" id="seg"></div></fieldset>
+      <div class="fields">
+        <div class="f"><label for="pickup">Pickup location</label><input id="pickup" name="pickup" autocomplete="off" placeholder="Address, hotel or airport"><div class="err" data-err="pickup"></div></div>
+        <div class="f"><label for="dest" id="destLabel">Destination</label><input id="dest" name="dest" autocomplete="off" placeholder="City or place"><div class="err" data-err="dest"></div></div>
+        <div class="f half"><label for="date">Pickup date</label><input id="date" name="date" type="date"><div class="err" data-err="date"></div></div>
+        <div class="f half"><label for="time">Pickup time</label><input id="time" name="time" type="time"><div class="err" data-err="time"></div></div>
+        <div class="f" id="retWrap" hidden><label for="ret">Return date</label><input id="ret" name="ret" type="date"><div class="err" data-err="ret"></div></div>
+        <div class="f"><label for="pax">Passengers</label><div class="pax"><button type="button" class="btn" data-act="pax-" aria-label="Fewer passengers">−</button><input id="pax" name="pax" type="number" inputmode="numeric" min="1" max="60" value="2"><button type="button" class="btn" data-act="pax+" aria-label="More passengers">+</button></div><div class="err" data-err="pax"></div></div>
+      </div>
+      <button class="btn dark" type="submit">Show cars for my trip</button>
+    </form>
+  </div>
+  <div class="road" aria-hidden="true"><div class="beam"></div><div class="herocar"><svg viewBox="0 0 240 76"><use href="#sedan"/></svg></div><div class="dash"></div></div>
+  <div class="checker"></div>
+</div>
+
+<div class="divider"></div>
+<section id="vehicles"><div class="wrap">
+  <div class="head rv"><h2>The fleet</h2><p>Every car comes with a professional chauffeur. Filter by type, or search above to see cars that fit your group.</p></div>
+  <div id="summary"></div>
+  <div class="chips" id="chips" role="group" aria-label="Vehicle category"></div>
+  <div id="vlist" class="grid" aria-live="polite"></div>
+</div></section>
+
+<div class="divider"></div>
+<section id="services" class="dark-s"><div class="wrap">
+  <div class="head rv"><h2>Ways to ride</h2><p>Pick a trip type and we pre-fill the booking form for you.</p></div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<div class="divider"></div>
+<section id="destinations"><div class="wrap">
+  <div class="head rv"><h2>Popular routes from Mumbai</h2><p>Tap a place to start an enquiry for it.</p></div>
+  <div class="dests" id="dests"></div>
+</div></section>
+
+<div class="divider"></div>
+<section id="contact" class="contact"><div class="wrap">
+  <h2 class="rv">Book your car in one call.</h2>
+  <p class="lead rv" style="--i:1">We reply with availability and a quote, day or night.</p>
+  <div class="nums rv" style="--i:2" id="nums"></div>
+  <div class="acts rv" style="--i:3"><button class="btn wa" data-act="whatsapp"><svg><use href="#wa"/></svg>WhatsApp us</button><button class="btn dark" data-act="email">Email reservations</button></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><h3 data-brand></h3><p id="tag"></p></div>
+    <div><h3>Explore</h3><a href="#book">Book a ride</a><a href="#vehicles">Fleet</a><a href="#services">Services</a><a href="#destinations">Routes</a></div>
+    <div><h3>Contact</h3><div id="fcontact"></div></div>
+  </div>
+  <div class="legal">© <span id="yr"></span> <span data-brand></span>. All rights reserved.</div>
+</div></footer>
+
+<div class="fab"><button class="btn dark call" data-act="call">Call</button><button class="btn wa" data-act="whatsapp"><svg><use href="#wa"/></svg>WhatsApp</button></div>
+
+<script>
+const CONFIG={companyName:'Ashish Rent A Car',tagline:'Chauffeur-driven luxury and family cars in Dadar, Mumbai. Open 24x7.',whatsapp:'919920466606',
+ phones:['+91 9920466606','+91 9987325097','+91 9769690900'],email:'reservations@ashishrentacar.com',address:'Dadar, Mumbai'};
+const TRIP_TYPES=[{value:'one-way',label:'One way'},{value:'round-trip',label:'Round trip'},{value:'airport',label:'Airport transfer'},{value:'hourly',label:'Hourly rental'},{value:'tour',label:'Tour package'}];
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const IMG_DIR='images/'; /* put photos here, named like new-audi-q7.jpg */
+const ICON={Sedan:'sedan',SUV:'suv',Van:'van'};
+const VEHICLES=[
+ {id:'v1',name:'New Mercedes E Class',category:'Sedan',seats:4,luggage:'3 bags',features:['Luxury','Chauffeur']},
+ {id:'v2',name:'BMW 5 Series',category:'Sedan',seats:4,luggage:'3 bags',features:['Luxury','Chauffeur']},
+ {id:'v3',name:'New Kia Carnival',category:'Van',seats:7,luggage:'5 bags',features:['Premium MPV','Chauffeur']},
+ {id:'v4',name:'New Audi Q7',category:'SUV',seats:6,luggage:'4 bags',features:['Luxury','Chauffeur']},
+ {id:'v5',name:'New Camry Hybrid',category:'Sedan',seats:4,luggage:'3 bags',features:['Hybrid','Chauffeur']},
+ {id:'v6',name:'New Fortuner',category:'SUV',seats:6,luggage:'4 bags',features:['Spacious','Chauffeur']},
+ {id:'v7',name:'New Hycross Hybrid',category:'Van',seats:7,luggage:'4 bags',features:['Hybrid','Chauffeur']},
+ {id:'v8',name:'New Innova Crysta',category:'Van',seats:7,luggage:'4 bags',features:['Family favourite','Chauffeur']},
+ {id:'v9',name:'Kia Carens',category:'SUV',seats:6,luggage:'3 bags',features:['Family','Chauffeur']},
+ {id:'v10',name:'Toyota Corolla Altis',category:'Sedan',seats:4,luggage:'3 bags',features:['Comfort','Chauffeur']},
+ {id:'v11',name:'Honda City',category:'Sedan',seats:4,luggage:'2 bags',features:['City rides','Chauffeur']}];
+const SERVICES=[
+ {title:'One-way transfers',text:'Point to point between any two locations.',type:'one-way'},
+ {title:'Round trips',text:'Out and back with the same car and driver.',type:'round-trip'},
+ {title:'Airport transfers',text:'Pickup or drop timed to your flight.',type:'airport'},
+ {title:'Hourly rentals',text:'Keep a car and driver for as long as you need.',type:'hourly'},
+ {title:'Tour packages',text:'Multi-stop trips planned around your group.',type:'tour'}];
+const DESTINATIONS=[
+ {name:'Mumbai Airport',note:'Terminal 1 and 2 pickups and drops.'},{name:'Pune',note:'Comfortable expressway drive, about 3 hours.'},
+ {name:'Lonavala',note:'A weekend getaway in the hills.'},{name:'Alibaug',note:'Coastal escape via road or ferry pickup.'},
+ {name:'Nashik',note:'Vineyards and temples.'},{name:'Shirdi',note:'Pilgrimage trips, one day or overnight.'}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tel=p=>p.replace(/[^\d+]/g,'');
+const tripLabel=t=>TRIP_TYPES.find(x=>x.value===t)?.label||t;
+const state={type:'one-way',filter:'All',vehicles:null,search:null};
+function toast(m){$('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3800)}
+function openWhatsApp(text=''){const n=CONFIG.whatsapp.replace(/\D/g,'');window.open(`https://wa.me/${n}?text=${encodeURIComponent(text||`Hello ${CONFIG.companyName}, I'd like to enquire about a booking.`)}`,'_blank','noopener')}
+function searchText(s){const r=[`Trip: ${tripLabel(s.type)}`,`Pickup: ${s.pickup}`];if(s.dest)r.push(`Destination: ${s.dest}`);r.push(`Date: ${s.date} ${s.time}`);if(s.ret)r.push(`Return: ${s.ret}`);r.push(`Passengers: ${s.pax}`);return `Hello ${CONFIG.companyName}, I'd like a quote.\n`+r.join('\n')}
+const TripTypeSelector=()=>TRIP_TYPES.map(t=>`<label><input type="radio" name="type" value="${t.value}" ${t.value===state.type?'checked':''}><span>${t.label}</span></label>`).join('');
+const FilterChips=c=>c.map(x=>`<button class="chip" data-filter="${x}" aria-pressed="${x===state.filter}">${x}</button>`).join('');
+const VehicleCard=(v,i)=>`<article class="card veh rv" style="--i:${i%4}"><div class="pic"><b>${v.category}</b><svg viewBox="0 0 240 76" aria-hidden="true"><use href="#${ICON[v.category]}"/></svg><img src="${v.img||IMG_DIR+slug(v.name)+'.jpg'}" alt="${esc(v.name)}" loading="lazy" onerror="this.remove()"><div class="checker"></div></div><div class="vb"><h3>${esc(v.name)}</h3>
+ <div class="specs"><span>${v.seats} seats</span><span>${esc(v.luggage)}</span></div><ul class="tags">${v.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+ <p class="price">Price on request</p><button class="btn sm" data-quote="${v.id}">Get a quote</button></div></article>`;
+const EmptyState=(a,b)=>`<div class="empty"><h3>${a}</h3><p>${b}</p><button class="btn" data-act="reset">Show all cars</button></div>`;
+let renderVehicles=function(){
+ const box=$('#vlist');if(!state.vehicles){box.innerHTML=Array(3).fill('<div class="sk" aria-hidden="true"></div>').join('');return}
+ $('#chips').innerHTML=FilterChips(['All',...new Set(state.vehicles.map(v=>v.category))]);
+ const pax=state.search?.pax||0,list=state.vehicles.filter(v=>(state.filter==='All'||v.category===state.filter)&&v.seats>=pax);
+ box.innerHTML=list.length?list.map((v,i)=>VehicleCard(v,i)).join(''):EmptyState('No cars fit that group','Try a smaller group or another type, or message us and we will arrange it.');
+ const s=state.search;
+ $('#summary').innerHTML=s?`<div class="card summary"><div><strong>${esc(tripLabel(s.type))}</strong>: ${esc(s.pickup)}${s.dest?' to '+esc(s.dest):''}, ${esc(s.date)} ${esc(s.time)}, ${s.pax} passenger${s.pax>1?'s':''}<br><span class="price">Showing cars that seat ${s.pax}+. We confirm price and availability.</span></div><div class="acts"><button class="btn dark sm" data-act="send-search">Send on WhatsApp</button><button class="btn sm" data-act="reset">Clear</button></div></div>`:'';
+}
+function init(){
+ $$('[data-brand]').forEach(e=>e.textContent=CONFIG.companyName);
+ $('#tag').textContent=CONFIG.tagline;$('#yr').textContent=new Date().getFullYear();
+ $('#seg').innerHTML=TripTypeSelector();
+ $('#svc').innerHTML=SERVICES.map(s=>`<div class="row rv" style="--i:${SERVICES.indexOf(s)}"><h3>${s.title}</h3><p>${s.text}</p><button class="btn sm" data-service="${s.type}">Enquire</button></div>`).join('');
+ $('#dests').innerHTML=DESTINATIONS.map(d=>`<article class="card dest rv" style="--i:${DESTINATIONS.indexOf(d)%3}"><h3>${d.name}</h3><p>${d.note}</p><button class="btn dark sm" data-dest="${esc(d.name)}">Plan this trip</button></article>`).join('');
+ $('#nums').innerHTML=CONFIG.phones.map((p,i)=>`<a href="tel:${tel(p)}">${esc(p)}<small>${i?'Call':'Main line'}</small></a>`).join('');
+ $('#fcontact').innerHTML=CONFIG.phones.map(p=>`<a href="tel:${tel(p)}">${esc(p)}</a>`).join('')+`<a href="mailto:${CONFIG.email}">${CONFIG.email}</a><p>${CONFIG.address}</p>`;
+ const today=new Date().toISOString().slice(0,10);$('#date').min=today;$('#ret').min=today;
+ syncType();renderVehicles();setTimeout(()=>{state.vehicles=VEHICLES;renderVehicles()},500);
+}
+function syncType(){$('#retWrap').hidden=state.type!=='round-trip';$('#destLabel').textContent=state.type==='hourly'?'Drop-off (optional)':state.type==='airport'?'Airport / destination':'Destination';$$('input[name=type]').forEach(i=>i.checked=i.value===state.type)}
+function validate(){
+ const f=$('#form'),g=n=>f.elements[n].value.trim(),errs={},today=new Date().toISOString().slice(0,10);
+ if(g('pickup').length<3)errs.pickup='Enter a pickup location.';
+ if(state.type!=='hourly'&&g('dest').length<3)errs.dest='Enter a destination.';
+ if(!g('date'))errs.date='Choose a date.';else if(g('date')<today)errs.date='Date cannot be in the past.';
+ if(!g('time'))errs.time='Choose a time.';
+ if(state.type==='round-trip'){if(!g('ret'))errs.ret='Choose a return date.';else if(g('ret')<g('date'))errs.ret='Return must be on or after pickup.'}
+ const p=Number(g('pax'));if(!Number.isInteger(p)||p<1||p>60)errs.pax='Enter 1 to 60 passengers.';
+ $$('[data-err]').forEach(e=>{const k=e.dataset.err;e.textContent=errs[k]||'';const i=f.elements[k];if(i)i.setAttribute('aria-invalid',!!errs[k])});
+ const first=Object.keys(errs)[0];if(first)f.elements[first].focus();
+ return first?null:{type:state.type,pickup:g('pickup'),dest:g('dest'),date:g('date'),time:g('time'),ret:g('ret'),pax:p};
+}
+document.addEventListener('submit',e=>{e.preventDefault();const s=validate();if(!s)return;state.search=s;state.filter='All';renderVehicles();$('#vehicles').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('change',e=>{if(e.target.name==='type'){state.type=e.target.value;syncType()}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(b.id==='burger'){const o=$('#menu').classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';return}
+ if(b.closest('#menu')&&b.tagName==='A'){$('#menu').classList.remove('open');$('#burger').textContent='☰'}
+ if(d.act){e.preventDefault();
+  if(d.act==='whatsapp')openWhatsApp();
+  if(d.act==='call')location.href='tel:'+tel(CONFIG.phones[0]);
+  if(d.act==='email')location.href='mailto:'+CONFIG.email;
+  if(d.act==='reset'){state.search=null;state.filter='All';renderVehicles()}
+  if(d.act==='send-search')openWhatsApp(searchText(state.search));
+  if(d.act==='pax+'||d.act==='pax-'){const i=$('#pax');i.value=Math.min(60,Math.max(1,(Number(i.value)||1)+(d.act==='pax+'?1:-1)))}
+ }
+ if(d.filter){state.filter=d.filter;renderVehicles()}
+ if(d.quote){const v=state.vehicles.find(x=>x.id===d.quote);openWhatsApp((state.search?searchText(state.search)+'\n':`Hello ${CONFIG.companyName}, `)+`Vehicle: ${v.name}. Please share availability and price.`)}
+ if(d.service){state.type=d.service;syncType();$('#book').scrollIntoView({behavior:'smooth'});$('#pickup').focus({preventScroll:true})}
+ if(d.dest){$('#dest').value=d.dest;$('#book').scrollIntoView({behavior:'smooth'});$('#pickup').focus({preventScroll:true});toast(`Destination set to ${d.dest}. Add pickup and date.`)}
+});
+document.documentElement.classList.add('js');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+function watch(){$$('.rv:not(.in),.divider:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+const _rv=renderVehicles;renderVehicles=function(){_rv();watch()};
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+fetch('/api/data').then(r=>r.ok?r.json():{}).then(d=>{
+ if(d.config)Object.assign(CONFIG,d.config);
+ if(d.vehicles?.length)VEHICLES.splice(0,VEHICLES.length,...d.vehicles);
+ if(d.destinations?.length)DESTINATIONS.splice(0,DESTINATIONS.length,...d.destinations);
+}).catch(()=>{}).finally(()=>{init();watch()});
+</script>
+</body>
+</html>

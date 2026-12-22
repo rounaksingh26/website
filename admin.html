@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Admin – Ashish Rent A Car</title>
+<style>
+:root{--ink:#0e0f13;--y:#ffc20e;--chalk:#f3f2ee;--line:#d9d8d2;--red:#e4412b}
+*{box-sizing:border-box}body{margin:0;background:var(--chalk);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-bottom:3px solid var(--y);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+.top b{font-size:1.1rem}.wrap{max-width:900px;margin:0 auto;padding:18px 16px 80px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px;margin-bottom:18px}
+h2{margin:0 0 12px;font-size:1.3rem}label{display:block;font-size:13px;font-weight:700;margin:10px 0 3px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px var(--y)}
+.g{display:grid;gap:0 12px;grid-template-columns:1fr 1fr}@media(max-width:600px){.g{grid-template-columns:1fr}}
+button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--y);font:700 14px system-ui;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:none}button.d{background:var(--ink);color:#fff}button.r{background:#fff;color:var(--red);border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
+.vh{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.thumb{width:140px;height:88px;border-radius:10px;background:#ddd center/cover;border:2px solid var(--line);margin-top:6px}
+#login{max-width:380px;margin:12vh auto;padding:0 16px}#msg{font-weight:700}.err{color:var(--red)}.ok{color:#127a3a}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--y);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
+</style></head><body>
+<div id="login" hidden><div class="card"><h2>Admin login</h2><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><p id="lerr" class="err"></p><button id="go">Log in</button></div></div>
+<div id="app" hidden>
+ <div class="top"><b>Ashish Rent A Car – Admin</b><span><a href="/" target="_blank" style="color:var(--y)">View site</a> &nbsp; <button class="d" id="out" style="box-shadow:none;border-color:#fff">Log out</button></span></div>
+ <div class="wrap">
+  <div class="card"><h2>Company details</h2><div class="g">
+   <div><label>Company name</label><input data-c="companyName"></div><div><label>WhatsApp number (digits with country code)</label><input data-c="whatsapp" inputmode="numeric"></div>
+   <div style="grid-column:1/-1"><label>Tagline</label><input data-c="tagline"></div>
+   <div><label>Phone numbers (one per line)</label><textarea id="phones" rows="3"></textarea></div>
+   <div><label>Email</label><input data-c="email"><label>Address</label><input data-c="address"></div></div></div>
+  <div class="card"><h2>Vehicles</h2><div id="vs"></div><button id="addv">+ Add vehicle</button></div>
+  <div class="card"><h2>Popular routes</h2><div id="ds"></div><button id="addd">+ Add route</button></div>
+ </div>
+ <div class="bar"><span id="msg" role="status"></span><button id="save">Save changes</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);let D=null;
+const api=async(u,m='GET',b)=>{const r=await fetch(u,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error'),{code:r.status});return j};
+const say=(t,ok)=>{$('#msg').textContent=t;$('#msg').className=ok?'ok':'err'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function boot(){try{await api('/api/me');const d=await api('/api/data');D={config:{companyName:'',tagline:'',whatsapp:'',phones:[],email:'',address:'',...d.config},vehicles:d.vehicles||[],destinations:d.destinations||[]};$('#login').hidden=true;$('#app').hidden=false;draw()}catch{$('#app').hidden=true;$('#login').hidden=false}}
+function draw(){
+ document.querySelectorAll('[data-c]').forEach(i=>i.value=D.config[i.dataset.c]||'');$('#phones').value=(D.config.phones||[]).join('\n');
+ $('#vs').innerHTML=D.vehicles.map((v,i)=>`<div class="card" style="background:#faf9f6"><div class="g">
+  <div><label>Name</label><input data-v="${i}.name" value="${esc(v.name)}"></div>
+  <div><label>Type</label><select data-v="${i}.category">${['Sedan','SUV','Van'].map(c=>`<option ${c===v.category?'selected':''}>${c}</option>`).join('')}</select></div>
+  <div><label>Seats</label><input type="number" min="1" max="60" data-v="${i}.seats" value="${esc(v.seats)}"></div>
+  <div><label>Luggage</label><input data-v="${i}.luggage" value="${esc(v.luggage)}"></div>
+  <div style="grid-column:1/-1"><label>Features (comma separated)</label><input data-v="${i}.features" value="${esc((v.features||[]).join(', '))}"></div>
+  <div style="grid-column:1/-1"><label>Photo (JPG, PNG or WebP, under 4 MB)</label><input type="file" accept="image/jpeg,image/png,image/webp" data-up="${i}">${v.img?`<div class="thumb" style="background-image:url('/${esc(v.img)}')"></div>`:''}</div></div>
+  <div class="vh"><button class="d" data-mv="${i},-1">↑</button><button class="d" data-mv="${i},1">↓</button>${v.img?`<button data-rm="${i}">Remove photo</button>`:''}<button class="r" data-del="${i}">Delete vehicle</button></div></div>`).join('');
+ $('#ds').innerHTML=D.destinations.map((x,i)=>`<div class="g"><div><label>Place</label><input data-d="${i}.name" value="${esc(x.name)}"></div><div><label>Short note</label><input data-d="${i}.note" value="${esc(x.note)}"></div><div><button class="r" data-deld="${i}" style="margin:8px 0 14px">Delete</button></div></div>`).join('');
+}
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.c)D.config[t.dataset.c]=t.value;if(t.id==='phones')D.config.phones=t.value.split('\n').map(s=>s.trim()).filter(Boolean);
+ for(const k of['v','d']){if(t.dataset[k]){const[i,f]=t.dataset[k].split('.'),o=(k==='v'?D.vehicles:D.destinations)[i];o[f]=f==='features'?t.value.split(',').map(s=>s.trim()).filter(Boolean):t.value}}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset.up===undefined)return;const f=t.files[0];if(!f)return;
+ const data=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
+ try{say('Uploading…',true);D.vehicles[t.dataset.up].img=(await api('/api/upload','POST',{data})).url;say('Photo uploaded. Press Save to publish.',true);draw()}catch(x){say(x.message)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.mv){const[i,s]=d.mv.split(',').map(Number),j=i+s;if(D.vehicles[j])[D.vehicles[i],D.vehicles[j]]=[D.vehicles[j],D.vehicles[i]];draw()}
+ if(d.del&&confirm('Delete this vehicle?')){D.vehicles.splice(d.del,1);draw()}
+ if(d.rm){D.vehicles[d.rm].img='';draw()}
+ if(d.deld){D.destinations.splice(d.deld,1);draw()}
+ if(b.id==='addv'){D.vehicles.push({id:'v'+Date.now(),name:'New vehicle',category:'Sedan',seats:4,luggage:'3 bags',features:['Chauffeur'],img:''});draw();scrollTo(0,document.body.scrollHeight)}
+ if(b.id==='addd'){D.destinations.push({name:'',note:''});draw()}
+ if(b.id==='save'){try{D=await api('/api/data','PUT',D);say('Saved. Your website is updated.',true);draw()}catch(x){say(x.code===401?'Session expired. Log in again.':x.message);if(x.code===401)boot()}}
+ if(b.id==='out'){await api('/api/logout','POST');location.reload()}
+ if(b.id==='go')login()});
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+async function login(){try{await api('/api/login','POST',{password:$('#pw').value});$('#pw').value='';boot()}catch(x){$('#lerr').textContent=x.message}}
+boot();
+</script></body></html>
